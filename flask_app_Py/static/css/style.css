@@ -1,0 +1,42 @@
+body { font-family: system-ui, sans-serif; margin: 3%; }
+
+/* Give all ten cards equal space across the board. */
+.row1 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 1vw;
+    padding: 10px;
+    border: 10px solid black;
+}
+
+/* Center each number and keep its size between 1rem and 2rem. */
+.placeholder {
+    display: grid;
+    place-items: center;
+    height: 225px;
+    border: 5px solid rgb(255, 191, 0);
+    border-radius: 3px;
+    font-size: clamp(1rem, 3vw, 2rem);
+    font-weight: bold;
+}
+
+/* Center the active controls below the board. */
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+button {
+    font: inherit;
+    padding: .6rem 1.5rem;
+    cursor: pointer;
+}
+
+/* Use two rows of five shorter cards on narrow screens. */
+@media (max-width: 600px) {
+    .row1 { grid-template-columns: repeat(5, 1fr); }
+    .placeholder { height: 80px; }
+}

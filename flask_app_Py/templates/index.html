@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Higher Or Lower?</h1>
+<div class="row1">
+    {# Card IDs start at 1. Missing list entries leave undrawn cards blank. #}
+    {% for i in range(10) %}
+    <div class="placeholder" id="Card{{ i + 1 }}">{{ cards[i] | default('') }}</div>
+    {% endfor %}
+</div>
+{# The clicked button sends its value to Flask as the guess field. #}
+<form method="post">
+    {# Replace the guessing controls with the outcome and restart button. #}
+    {% if result %}
+    <strong>{{ result }}</strong>
+    <button name="guess" value="restart">Play again</button>
+    {% else %}
+    <button name="guess" value="higher">Higher</button>
+    <button name="guess" value="lower">Lower</button>
+    {% endif %}
+</form>
+{% endblock %}
